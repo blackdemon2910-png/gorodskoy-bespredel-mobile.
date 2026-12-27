@@ -103,8 +103,8 @@ func _unhandled_input(event: InputEvent) -> void:
             active_touch = -1
             move_vector = Vector2.ZERO
     elif event is InputEventScreenDrag and event.index == active_touch:
-        var delta := (event.position - touch_origin) / 75.0
-        move_vector = Vector2(clamp(delta.x, -1.0, 1.0), clamp(delta.y, -1.0, 1.0))
+        var drag_delta: Vector2 = (event.position - touch_origin) / 75.0
+        move_vector = Vector2(clampf(drag_delta.x, -1.0, 1.0), clampf(drag_delta.y, -1.0, 1.0))
 
 func _physics_process(delta: float) -> void:
     if player == null:
